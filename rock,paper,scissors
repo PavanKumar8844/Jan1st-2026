@@ -1,0 +1,39 @@
+import random
+
+def get_choices () :
+    options = [ 'rock' , 'paper' , 'scissor' ]
+    player_choice =  input ( f' Enter the choice { options} : ' ) . lower()
+    computer_choice = random.choice ( options )
+    choices = { 'player' : player_choice , 'computer' : computer_choice }
+    return choices  
+
+def check_win ( player , computer):
+    print ( f'You chose {player}, and computer chose {computer} ')
+    if player == computer :
+        return "It's a Tie!!"
+    
+    if player == computer : #If player and computer gets same option
+        return " The match is draw. Retry!!"
+
+    elif player == 'rock' :
+        if computer == 'paper' :
+            return " paper covers the rock. You lose "
+        elif computer == 'scissors' :
+            return " rock beats the scissor. You win!!! "
+
+    elif player == 'paper' :
+        if computer == 'rock' :
+            return " paper covers the rock. You win!! "
+        elif computer == 'scissors' :
+            return  " the scissor cuts the paper. You lose. "
+
+    elif player == 'scissors' :
+        if computer == 'paper' :
+            return " the scissors cuts the paper. You win!! "
+        elif computer == 'rock' :
+            return " rock beats the scissor. You lose. "
+
+
+choices = get_choices () 
+result = check_win ( choices [ 'player' ] , choices [ 'computer' ] )
+print (result)
